@@ -1,0 +1,21 @@
+
+body {
+  height: 100vh !important;
+}
+
+.Btn-1,
+.Btn-2 {
+  padding: 0px 40px;
+  justify-self: center;
+  background-color: rgb(4, 182, 4);
+  border: none;
+  outline: none;
+  font-size: 30px;
+  border-radius: 5px;
+}
+
+.Btn-2 {
+  padding: 0px 42px;
+  background-color:red;
+}
+
