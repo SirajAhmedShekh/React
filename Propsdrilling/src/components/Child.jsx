@@ -3,7 +3,7 @@ import React from "react";
 // export const Child = ({counts}) => {
 
 //     return (
-//         <>
+//         <>npm
 //         <h1>child {counts}</h1>
 //         </>
 //     )
