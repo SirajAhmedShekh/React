@@ -1,33 +1,33 @@
-import { useRef } from "react"
+// import { useRef } from "react"
 
-export const AddTodo = () => {
+// export const AddTodo = () => {
 
-const data = useRef(null);
+// const data = useRef(null);
 
-const hendleTodo = () => {
+// const hendleTodo = () => {
 
-if(data.current.value.trim() === "")  return ;
+// if(data.current.value.trim() === "")  return ;
 
-let todo = {
-id: Date.now(),
-todo:data.current.value,
-isEdits:false,
-isComplete: false
-};
+// let todo = {
+// id: Date.now(),
+// todo:data.current.value,
+// isEdits:false,
+// isComplete: false
+// };
 
-sessionStorage.setItem("todo", JSON.stringify(todo));
+// sessionStorage.setItem("todo", JSON.stringify(todo));
 
-};
+// };
 
 
-return (
+// return (
 
-<>
-<h1>Todo</h1>
-<input type="text" placeholder="enter the todo..."  ref={data}/>
-<button onClick={hendleTodo}>Add</button>
-</>
+// <>
+// <h1>Todo</h1>
+// <input type="text" placeholder="enter the todo..."  ref={data}/>
+// <button onClick={hendleTodo}>Add</button>
+// </>
 
-)
+// )
 
-}
+// }
