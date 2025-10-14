@@ -24,27 +24,31 @@
 //     }
 // };
 
+import { ADD_TODO, DELETE_TODO, EDIT_TODO, CENCAL_TODO, CONFIRM_TODO } from "./Action";
+
 export const Reducer = (state, action) => {
-    console.log(action.type);
-    console.log(state);
+    console.log("🚀 ~ action:", action.payload);
 
     switch (action.type) {
 
-        case 'Addtodo':
-            return [
-                ...state,
-                { id: Date.now(), text: action.payload, completed: false, isEdit:false }
-            ];
+        case ADD_TODO:
+            return [...state, action.payload];
 
-        // case 'Toggletodo':
-        //     return state.map(todo =>
-        //         todo.id === action.payload ? { ...todo, completed: !todo.completed } : todo
-        //     );
+        case EDIT_TODO:
+            return state.map((todo) => todo.id === action.payload ? { ...todo, isEdit: true } : todo);
 
-        // case 'Deletetodo':
-        //     return state.filter(todo => todo.id !== action.payload);
+        case DELETE_TODO:
+            return state.filter((todo) => todo.id !== action.payload);
+
+        case CONFIRM_TODO:
+            return state.map((todo) => todo.id === action.payload.id? {
+                ...todo, isEdit: false, todotext:action.payload.upadateText
+            } : todo);
+
+        case CENCAL_TODO:
+           return state.map((todo) => todo.id === action.payload ? { ...todo, isEdit: false } : todo);
 
         default:
             return state;
-    }
-};
+    }   
+};      

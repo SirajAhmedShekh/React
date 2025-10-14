@@ -7,11 +7,12 @@ export const AddTodo = () => {
     const [text, setText] = React.useState('');
     const [editId, setEditId] = React.useState(null)
 
-    const handleFunc = () => {
+    const handleAdd = () => {
         if (text.trim() === "") return;
         let todo = {
             id: Date.now(),
             text,
+            setEditId : false
         }
         setData([...data, todo])
         setText('');
@@ -23,35 +24,46 @@ export const AddTodo = () => {
     };
 
     const handleEdit = (id) => {
-        const toEdit = data.find(item => item.id == id)
-            setText(toEdit.text)
-            setEditId(id)
+        const editItem = data.map((e)=> {
+            if(e.id === id){
+                return {...e, setEditId : !e.setEditId}
+            }
+            return e;
+        })
+        setData(editItem)
     };
 
-    const handleSave = () => {
-        if(editId === null) return ;
+    const handleSave = (updatedData) => {
+        if (editId === null) return;
         const newData = data?.map(item => {
-            if(item.id === editId){
-                return { ...item, text };
-
+            if (item.id === editId) {
+                return { ...item, text:updatedData };
             }
-            return item ;
+            return item;
         });
 
-         setData(newData);
+        setData(newData);
         setText('');
         setEditId(null);
     };
 
+    const hendleCancle = () => {
+        
+    }
+
     return (
         <>
             <h1>todo</h1>
-            <input onChange={(e) => setText(e.target.value)} type="text" placeholder="enter todo" />
-            {
-                editId ? (<input onClick={handleSave} type="button" value="Save" />):
-                (<input onClick={handleFunc} type="button" value="add todo" />)
-            }
-            <ListTodo data={data} onDelete={handleDelete} onEdit={handleEdit} />
+            <input onChange={(e) => setText(e.target.value)} type="text" value={text} placeholder="enter todo" />
+            {/* {
+                editId ? (<>
+                <input onClick={handleSave} type="button" value="Save" />
+                    <input onClick={hendleCancle} type="button" value="Cencle" />
+                </>
+                ) :
+            } */}
+            <input onClick={handleAdd} type="button" value="add todo" />
+            <ListTodo data={data} setData={setData} onDelete={handleDelete} onEdit={handleEdit} onSave={handleSave} onCancle={hendleCancle}/>
         </>
     )
 }
