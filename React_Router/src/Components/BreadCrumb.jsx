@@ -7,23 +7,13 @@ export const BreadCrumb = () => {
     const Bread_Crumb = location.pathname.split("/").filter((el) => el != "").map(curr => {
         crumb += `${curr}`
         return (
-            <div key={crumb}>
+            <div key={crumb} className='crumb'>
                 <Link to={crumb}>{curr}</Link>
             </div>
         )
-    })
-
-
-
-    // console.log(Bread_Crumb);
-    console.log(crumb);
-    
+    });    
     
   return (
-    <div className='crumbs'>
-        {
-            crumb
-        }
-    </div>
+    <div className='crumbs'>{crumb }</div>
   )
 }

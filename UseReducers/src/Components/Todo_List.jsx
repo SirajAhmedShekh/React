@@ -25,11 +25,8 @@ export const Todo_List = (props) => {
                   <button onClick={() => handleEdit(el.id)}>Edit</button>
                   <button onClick={() => handleDelete(el.id)}>Delete</button>
                 </>)
-
-
             }
           </div>
-
         ))
       }
     </>

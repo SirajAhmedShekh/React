@@ -1,4 +1,5 @@
 
+// ===counter code===
 
 // export const Reducer = (state, action) => {
 
@@ -23,6 +24,8 @@
 //             return state;
 //     }
 // };
+
+// === todo code ====
 
 import { ADD_TODO, DELETE_TODO, EDIT_TODO, CENCAL_TODO, CONFIRM_TODO } from "./Action";
 
@@ -52,3 +55,28 @@ export const Reducer = (state, action) => {
             return state;
     }   
 };      
+
+// ==== login code ====
+
+export const Reducer2 = (state,action) => {
+
+    switch(action.type){
+        case 'SUCCESS':
+            return {...state, username:"", password:"", islogin:true}
+
+            case 'USERNAME':
+            return {...state, username:action.value}
+
+            case 'PASSWORD':
+            return {...state, password:action.value}
+
+            default:
+              return state
+
+    }
+
+};
+
+
+
+
